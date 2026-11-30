@@ -1971,10 +1971,9 @@ func (r *PollReceivedWebhookEventDataPoll) UnmarshalJSON(data []byte) error {
 
 type PollReceivedWebhookEventDataPollOption struct {
 	CanBeEdited bool `json:"can_be_edited" api:"required"`
-	// The participant who added this option (poll creator for the initial options;
-	// whoever added later ones). On a poll.updated this differs from the event's
-	// `sender_handle` whenever a remote participant added the option. Null when
-	// unknown.
+	// The participant who added this option: the poll creator for the options the poll
+	// was created with, whoever added it for later ones. On a poll.updated it matches
+	// the event's `sender_handle`.
 	CreatorHandle shared.ChatHandle                             `json:"creator_handle" api:"required"`
 	OptionID      string                                        `json:"option_id" api:"required" format:"uuid"`
 	Text          string                                        `json:"text" api:"required"`
@@ -2179,10 +2178,9 @@ func (r *PollSentWebhookEventDataPoll) UnmarshalJSON(data []byte) error {
 
 type PollSentWebhookEventDataPollOption struct {
 	CanBeEdited bool `json:"can_be_edited" api:"required"`
-	// The participant who added this option (poll creator for the initial options;
-	// whoever added later ones). On a poll.updated this differs from the event's
-	// `sender_handle` whenever a remote participant added the option. Null when
-	// unknown.
+	// The participant who added this option: the poll creator for the options the poll
+	// was created with, whoever added it for later ones. On a poll.updated it matches
+	// the event's `sender_handle`.
 	CreatorHandle shared.ChatHandle                         `json:"creator_handle" api:"required"`
 	OptionID      string                                    `json:"option_id" api:"required" format:"uuid"`
 	Text          string                                    `json:"text" api:"required"`
@@ -2387,10 +2385,9 @@ func (r *PollDeliveredWebhookEventDataPoll) UnmarshalJSON(data []byte) error {
 
 type PollDeliveredWebhookEventDataPollOption struct {
 	CanBeEdited bool `json:"can_be_edited" api:"required"`
-	// The participant who added this option (poll creator for the initial options;
-	// whoever added later ones). On a poll.updated this differs from the event's
-	// `sender_handle` whenever a remote participant added the option. Null when
-	// unknown.
+	// The participant who added this option: the poll creator for the options the poll
+	// was created with, whoever added it for later ones. On a poll.updated it matches
+	// the event's `sender_handle`.
 	CreatorHandle shared.ChatHandle                              `json:"creator_handle" api:"required"`
 	OptionID      string                                         `json:"option_id" api:"required" format:"uuid"`
 	Text          string                                         `json:"text" api:"required"`
@@ -2595,10 +2592,9 @@ func (r *PollReadWebhookEventDataPoll) UnmarshalJSON(data []byte) error {
 
 type PollReadWebhookEventDataPollOption struct {
 	CanBeEdited bool `json:"can_be_edited" api:"required"`
-	// The participant who added this option (poll creator for the initial options;
-	// whoever added later ones). On a poll.updated this differs from the event's
-	// `sender_handle` whenever a remote participant added the option. Null when
-	// unknown.
+	// The participant who added this option: the poll creator for the options the poll
+	// was created with, whoever added it for later ones. On a poll.updated it matches
+	// the event's `sender_handle`.
 	CreatorHandle shared.ChatHandle                         `json:"creator_handle" api:"required"`
 	OptionID      string                                    `json:"option_id" api:"required" format:"uuid"`
 	Text          string                                    `json:"text" api:"required"`
@@ -2718,12 +2714,15 @@ type PollUpdatedWebhookEventData struct {
 	AddedOptions []PollUpdatedWebhookEventDataAddedOption `json:"added_options" api:"required"`
 	// Chat info for poll webhook events.
 	Chat PollUpdatedWebhookEventDataChat `json:"chat" api:"required"`
+	// Who added the option(s): `outbound` if your line did, `inbound` if another
+	// participant did. It describes the add, not the poll, so adding an option to a
+	// participant's poll is `outbound`.
+	//
 	// Any of "inbound", "outbound".
 	Direction string `json:"direction" api:"required"`
 	MessageID string `json:"message_id" api:"required" format:"uuid"`
-	// Your line — the one that received or sent this update. Always present. On an
-	// inbound update this is NOT who added the option: use
-	// `added_options[].creator_handle` for that, which will be the remote participant.
+	// The participant who added the option(s): your line if you added them, otherwise
+	// the participant who did. Independent of who created the poll. Always present.
 	SenderHandle shared.ChatHandle `json:"sender_handle" api:"required"`
 	Service      string            `json:"service" api:"required"`
 	// When the sending device was first seen for this sender (this item's time for a
@@ -2774,10 +2773,9 @@ func (r *PollUpdatedWebhookEventData) UnmarshalJSON(data []byte) error {
 
 type PollUpdatedWebhookEventDataAddedOption struct {
 	CanBeEdited bool `json:"can_be_edited" api:"required"`
-	// The participant who added this option (poll creator for the initial options;
-	// whoever added later ones). On a poll.updated this differs from the event's
-	// `sender_handle` whenever a remote participant added the option. Null when
-	// unknown.
+	// The participant who added this option: the poll creator for the options the poll
+	// was created with, whoever added it for later ones. On a poll.updated it matches
+	// the event's `sender_handle`.
 	CreatorHandle shared.ChatHandle                             `json:"creator_handle" api:"required"`
 	OptionID      string                                        `json:"option_id" api:"required" format:"uuid"`
 	Text          string                                        `json:"text" api:"required"`
@@ -3017,10 +3015,9 @@ func (r *PollFailedWebhookEventDataPoll) UnmarshalJSON(data []byte) error {
 
 type PollFailedWebhookEventDataPollOption struct {
 	CanBeEdited bool `json:"can_be_edited" api:"required"`
-	// The participant who added this option (poll creator for the initial options;
-	// whoever added later ones). On a poll.updated this differs from the event's
-	// `sender_handle` whenever a remote participant added the option. Null when
-	// unknown.
+	// The participant who added this option: the poll creator for the options the poll
+	// was created with, whoever added it for later ones. On a poll.updated it matches
+	// the event's `sender_handle`.
 	CreatorHandle shared.ChatHandle                           `json:"creator_handle" api:"required"`
 	OptionID      string                                      `json:"option_id" api:"required" format:"uuid"`
 	Text          string                                      `json:"text" api:"required"`
