@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.78.1](https://github.com/linq-team/linq-go/compare/v0.78.0...v0.78.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* clarify poll option creator and sender semantics ([4871dec](https://github.com/linq-team/linq-go/commit/4871decd5cf7ab44572f2501051de0bd854fd031))
+
 ## [0.78.0](https://github.com/linq-team/linq-go/compare/v0.77.5...v0.78.0) (2026-11-30)
 
 
