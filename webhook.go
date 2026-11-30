@@ -103,12 +103,15 @@ type MessageEventV2 struct {
 	Service shared.ServiceType `json:"service" api:"required"`
 	// When the message was delivered. Null if not yet delivered.
 	DeliveredAt time.Time `json:"delivered_at" api:"nullable" format:"date-time"`
-	// When the sending device was first seen for this sender (the message time for a
-	// newly seen device). Absent for SMS/RCS and for outbound messages.
+	// When the sending device was first seen for this sender (this item's time for a
+	// newly seen device). Absent for SMS/RCS, for items from your own line, and when
+	// the device could not be identified.
 	DeviceFirstSeenAt time.Time `json:"device_first_seen_at" api:"nullable" format:"date-time"`
-	// An opaque identifier for the sending device. Pair it with `device_status` to
-	// tell a sender's devices apart, including after a new device has become `known`.
-	// Absent for SMS/RCS and for outbound messages.
+	// An opaque identifier for the sending device, stable per device and the same
+	// across messages, reactions and poll votes from it. Pair it with `device_status`
+	// to tell a sender's devices apart, including after a new device has become
+	// `known`. Absent for SMS/RCS, for items from your own line, and when the device
+	// could not be identified.
 	DeviceID string `json:"device_id" api:"nullable"`
 	// The device a sender used, relative to devices we've seen from them before.
 	// `first_contact` = their first device (first message we've seen from this
@@ -614,6 +617,23 @@ type ReactionEventBase struct {
 	// The actual emoji when reaction_type is "custom" and the tapback is an emoji.
 	// Null otherwise.
 	CustomEmoji string `json:"custom_emoji" api:"nullable"`
+	// When the sending device was first seen for this sender (this item's time for a
+	// newly seen device). Absent for SMS/RCS, for items from your own line, and when
+	// the device could not be identified.
+	DeviceFirstSeenAt time.Time `json:"device_first_seen_at" api:"nullable" format:"date-time"`
+	// An opaque identifier for the sending device, stable per device and the same
+	// across messages, reactions and poll votes from it. Pair it with `device_status`
+	// to tell a sender's devices apart, including after a new device has become
+	// `known`. Absent for SMS/RCS, for items from your own line, and when the device
+	// could not be identified.
+	DeviceID string `json:"device_id" api:"nullable"`
+	// The device a sender used, relative to devices we've seen from them before.
+	// `first_contact` = their first device (first message we've seen from this
+	// sender); `known` = a device we've seen before; `new` = a device we have NOT seen
+	// for a sender who already had one (the account/SIM-takeover signal).
+	//
+	// Any of "first_contact", "known", "new".
+	DeviceStatus ReactionEventBaseDeviceStatus `json:"device_status" api:"nullable"`
 	// DEPRECATED: Use from_handle instead. Phone number or email address of the person
 	// who added/removed the reaction.
 	//
@@ -645,20 +665,23 @@ type ReactionEventBase struct {
 	Sticker ReactionEventBaseSticker `json:"sticker" api:"nullable"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		IsFromMe     respjson.Field
-		ReactionType respjson.Field
-		ChatID       respjson.Field
-		CustomEmoji  respjson.Field
-		From         respjson.Field
-		FromHandle   respjson.Field
-		MessageID    respjson.Field
-		PartIndex    respjson.Field
-		ReactedAt    respjson.Field
-		ReactionID   respjson.Field
-		Service      respjson.Field
-		Sticker      respjson.Field
-		ExtraFields  map[string]respjson.Field
-		raw          string
+		IsFromMe          respjson.Field
+		ReactionType      respjson.Field
+		ChatID            respjson.Field
+		CustomEmoji       respjson.Field
+		DeviceFirstSeenAt respjson.Field
+		DeviceID          respjson.Field
+		DeviceStatus      respjson.Field
+		From              respjson.Field
+		FromHandle        respjson.Field
+		MessageID         respjson.Field
+		PartIndex         respjson.Field
+		ReactedAt         respjson.Field
+		ReactionID        respjson.Field
+		Service           respjson.Field
+		Sticker           respjson.Field
+		ExtraFields       map[string]respjson.Field
+		raw               string
 	} `json:"-"`
 }
 
@@ -667,6 +690,18 @@ func (r ReactionEventBase) RawJSON() string { return r.JSON.raw }
 func (r *ReactionEventBase) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
+
+// The device a sender used, relative to devices we've seen from them before.
+// `first_contact` = their first device (first message we've seen from this
+// sender); `known` = a device we've seen before; `new` = a device we have NOT seen
+// for a sender who already had one (the account/SIM-takeover signal).
+type ReactionEventBaseDeviceStatus string
+
+const (
+	ReactionEventBaseDeviceStatusFirstContact ReactionEventBaseDeviceStatus = "first_contact"
+	ReactionEventBaseDeviceStatusKnown        ReactionEventBaseDeviceStatus = "known"
+	ReactionEventBaseDeviceStatusNew          ReactionEventBaseDeviceStatus = "new"
+)
 
 // The image when reaction_type is "sticker", or when reaction_type is "custom" and
 // the tapback is an image. Null otherwise.
@@ -1376,6 +1411,11 @@ type MessageEditedWebhookEvent struct {
 	//
 	// Describes which part of a message was edited and when. Only text parts can be
 	// edited. Only available for subscriptions using `webhook_version: "2026-02-03"`.
+	//
+	// Unlike `message.received`, reactions and poll events, an edit does not carry
+	// `device_id`: we cannot yet identify the device an edit came from. Any device on
+	// the sender's Apple ID can edit a message, so the original message's `device_id`
+	// does not tell you who made the edit.
 	Data MessageEditedWebhookEventData `json:"data" api:"required"`
 	// Unique identifier for this event (for deduplication)
 	EventID string `json:"event_id" api:"required" format:"uuid"`
@@ -1445,6 +1485,11 @@ func (r *MessageEditedWebhookEvent) UnmarshalJSON(data []byte) error {
 //
 // Describes which part of a message was edited and when. Only text parts can be
 // edited. Only available for subscriptions using `webhook_version: "2026-02-03"`.
+//
+// Unlike `message.received`, reactions and poll events, an edit does not carry
+// `device_id`: we cannot yet identify the device an edit came from. Any device on
+// the sender's Apple ID can edit a message, so the original message's `device_id`
+// does not tell you who made the edit.
 type MessageEditedWebhookEventData struct {
 	// Message identifier
 	ID string `json:"id" api:"required" format:"uuid"`
@@ -1834,6 +1879,23 @@ type PollReceivedWebhookEventData struct {
 	ReceivedAt time.Time                        `json:"received_at" api:"required" format:"date-time"`
 	Service    string                           `json:"service" api:"required"`
 	UpdatedAt  time.Time                        `json:"updated_at" api:"required" format:"date-time"`
+	// When the sending device was first seen for this sender (this item's time for a
+	// newly seen device). Absent for SMS/RCS, for items from your own line, and when
+	// the device could not be identified.
+	DeviceFirstSeenAt time.Time `json:"device_first_seen_at" api:"nullable" format:"date-time"`
+	// An opaque identifier for the sending device, stable per device and the same
+	// across messages, reactions and poll votes from it. Pair it with `device_status`
+	// to tell a sender's devices apart, including after a new device has become
+	// `known`. Absent for SMS/RCS, for items from your own line, and when the device
+	// could not be identified.
+	DeviceID string `json:"device_id" api:"nullable"`
+	// The device a sender used, relative to devices we've seen from them before.
+	// `first_contact` = their first device (first message we've seen from this
+	// sender); `known` = a device we've seen before; `new` = a device we have NOT seen
+	// for a sender who already had one (the account/SIM-takeover signal).
+	//
+	// Any of "first_contact", "known", "new".
+	DeviceStatus string `json:"device_status" api:"nullable"`
 	// The line that created the poll (is_me=false for an inbound poll).
 	SenderHandle shared.ChatHandle `json:"sender_handle" api:"nullable"`
 	// True when your line has zero-day-retention enabled. Unlike other poll webhooks,
@@ -1843,18 +1905,21 @@ type PollReceivedWebhookEventData struct {
 	ZeroRetention bool `json:"zero_retention"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		Chat          respjson.Field
-		CreatedAt     respjson.Field
-		Direction     respjson.Field
-		MessageID     respjson.Field
-		Poll          respjson.Field
-		ReceivedAt    respjson.Field
-		Service       respjson.Field
-		UpdatedAt     respjson.Field
-		SenderHandle  respjson.Field
-		ZeroRetention respjson.Field
-		ExtraFields   map[string]respjson.Field
-		raw           string
+		Chat              respjson.Field
+		CreatedAt         respjson.Field
+		Direction         respjson.Field
+		MessageID         respjson.Field
+		Poll              respjson.Field
+		ReceivedAt        respjson.Field
+		Service           respjson.Field
+		UpdatedAt         respjson.Field
+		DeviceFirstSeenAt respjson.Field
+		DeviceID          respjson.Field
+		DeviceStatus      respjson.Field
+		SenderHandle      respjson.Field
+		ZeroRetention     respjson.Field
+		ExtraFields       map[string]respjson.Field
+		raw               string
 	} `json:"-"`
 }
 
@@ -2661,6 +2726,23 @@ type PollUpdatedWebhookEventData struct {
 	// `added_options[].creator_handle` for that, which will be the remote participant.
 	SenderHandle shared.ChatHandle `json:"sender_handle" api:"required"`
 	Service      string            `json:"service" api:"required"`
+	// When the sending device was first seen for this sender (this item's time for a
+	// newly seen device). Absent for SMS/RCS, for items from your own line, and when
+	// the device could not be identified.
+	DeviceFirstSeenAt time.Time `json:"device_first_seen_at" api:"nullable" format:"date-time"`
+	// An opaque identifier for the sending device, stable per device and the same
+	// across messages, reactions and poll votes from it. Pair it with `device_status`
+	// to tell a sender's devices apart, including after a new device has become
+	// `known`. Absent for SMS/RCS, for items from your own line, and when the device
+	// could not be identified.
+	DeviceID string `json:"device_id" api:"nullable"`
+	// The device a sender used, relative to devices we've seen from them before.
+	// `first_contact` = their first device (first message we've seen from this
+	// sender); `known` = a device we've seen before; `new` = a device we have NOT seen
+	// for a sender who already had one (the account/SIM-takeover signal).
+	//
+	// Any of "first_contact", "known", "new".
+	DeviceStatus string `json:"device_status" api:"nullable"`
 	// True when zero-day-retention applies to this update. Behavior differs by
 	// `direction`: on an inbound update, `added_options[].text` is the real text a
 	// participant just added; on an outbound update, it is empty — you already saw the
@@ -2669,15 +2751,18 @@ type PollUpdatedWebhookEventData struct {
 	ZeroRetention bool `json:"zero_retention"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		AddedOptions  respjson.Field
-		Chat          respjson.Field
-		Direction     respjson.Field
-		MessageID     respjson.Field
-		SenderHandle  respjson.Field
-		Service       respjson.Field
-		ZeroRetention respjson.Field
-		ExtraFields   map[string]respjson.Field
-		raw           string
+		AddedOptions      respjson.Field
+		Chat              respjson.Field
+		Direction         respjson.Field
+		MessageID         respjson.Field
+		SenderHandle      respjson.Field
+		Service           respjson.Field
+		DeviceFirstSeenAt respjson.Field
+		DeviceID          respjson.Field
+		DeviceStatus      respjson.Field
+		ZeroRetention     respjson.Field
+		ExtraFields       map[string]respjson.Field
+		raw               string
 	} `json:"-"`
 }
 
@@ -3059,6 +3144,23 @@ type PollVoteAddedWebhookEventData struct {
 	// The voter — always present.
 	SenderHandle shared.ChatHandle `json:"sender_handle" api:"required"`
 	Service      string            `json:"service" api:"required"`
+	// When the sending device was first seen for this sender (this item's time for a
+	// newly seen device). Absent for SMS/RCS, for items from your own line, and when
+	// the device could not be identified.
+	DeviceFirstSeenAt time.Time `json:"device_first_seen_at" api:"nullable" format:"date-time"`
+	// An opaque identifier for the sending device, stable per device and the same
+	// across messages, reactions and poll votes from it. Pair it with `device_status`
+	// to tell a sender's devices apart, including after a new device has become
+	// `known`. Absent for SMS/RCS, for items from your own line, and when the device
+	// could not be identified.
+	DeviceID string `json:"device_id" api:"nullable"`
+	// The device a sender used, relative to devices we've seen from them before.
+	// `first_contact` = their first device (first message we've seen from this
+	// sender); `known` = a device we've seen before; `new` = a device we have NOT seen
+	// for a sender who already had one (the account/SIM-takeover signal).
+	//
+	// Any of "first_contact", "known", "new".
+	DeviceStatus string `json:"device_status" api:"nullable"`
 	// True when this poll is on a zero-day-retention line. Votes are unaffected by
 	// zero-day-retention — a vote choice is always persisted and delivered regardless
 	// — this flag is informational only, telling you why this poll's other webhooks
@@ -3066,15 +3168,18 @@ type PollVoteAddedWebhookEventData struct {
 	ZeroRetention bool `json:"zero_retention"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		Chat          respjson.Field
-		Direction     respjson.Field
-		MessageID     respjson.Field
-		OptionID      respjson.Field
-		SenderHandle  respjson.Field
-		Service       respjson.Field
-		ZeroRetention respjson.Field
-		ExtraFields   map[string]respjson.Field
-		raw           string
+		Chat              respjson.Field
+		Direction         respjson.Field
+		MessageID         respjson.Field
+		OptionID          respjson.Field
+		SenderHandle      respjson.Field
+		Service           respjson.Field
+		DeviceFirstSeenAt respjson.Field
+		DeviceID          respjson.Field
+		DeviceStatus      respjson.Field
+		ZeroRetention     respjson.Field
+		ExtraFields       map[string]respjson.Field
+		raw               string
 	} `json:"-"`
 }
 
@@ -3188,6 +3293,23 @@ type PollVoteRemovedWebhookEventData struct {
 	// The voter — always present.
 	SenderHandle shared.ChatHandle `json:"sender_handle" api:"required"`
 	Service      string            `json:"service" api:"required"`
+	// When the sending device was first seen for this sender (this item's time for a
+	// newly seen device). Absent for SMS/RCS, for items from your own line, and when
+	// the device could not be identified.
+	DeviceFirstSeenAt time.Time `json:"device_first_seen_at" api:"nullable" format:"date-time"`
+	// An opaque identifier for the sending device, stable per device and the same
+	// across messages, reactions and poll votes from it. Pair it with `device_status`
+	// to tell a sender's devices apart, including after a new device has become
+	// `known`. Absent for SMS/RCS, for items from your own line, and when the device
+	// could not be identified.
+	DeviceID string `json:"device_id" api:"nullable"`
+	// The device a sender used, relative to devices we've seen from them before.
+	// `first_contact` = their first device (first message we've seen from this
+	// sender); `known` = a device we've seen before; `new` = a device we have NOT seen
+	// for a sender who already had one (the account/SIM-takeover signal).
+	//
+	// Any of "first_contact", "known", "new".
+	DeviceStatus string `json:"device_status" api:"nullable"`
 	// True when this poll is on a zero-day-retention line. Votes are unaffected by
 	// zero-day-retention — a vote choice is always persisted and delivered regardless
 	// — this flag is informational only, telling you why this poll's other webhooks
@@ -3195,15 +3317,18 @@ type PollVoteRemovedWebhookEventData struct {
 	ZeroRetention bool `json:"zero_retention"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		Chat          respjson.Field
-		Direction     respjson.Field
-		MessageID     respjson.Field
-		OptionID      respjson.Field
-		SenderHandle  respjson.Field
-		Service       respjson.Field
-		ZeroRetention respjson.Field
-		ExtraFields   map[string]respjson.Field
-		raw           string
+		Chat              respjson.Field
+		Direction         respjson.Field
+		MessageID         respjson.Field
+		OptionID          respjson.Field
+		SenderHandle      respjson.Field
+		Service           respjson.Field
+		DeviceFirstSeenAt respjson.Field
+		DeviceID          respjson.Field
+		DeviceStatus      respjson.Field
+		ZeroRetention     respjson.Field
+		ExtraFields       map[string]respjson.Field
+		raw               string
 	} `json:"-"`
 }
 
@@ -23137,15 +23262,12 @@ type UnwrapWebhookEventUnionData struct {
 	// This field is from variant [MessageEventV2].
 	Parts []MessageEventV2PartUnion `json:"parts"`
 	// This field is a union of [shared.ChatHandle], [string]
-	SenderHandle UnwrapWebhookEventUnionDataSenderHandle `json:"sender_handle"`
-	Service      string                                  `json:"service"`
-	DeliveredAt  time.Time                               `json:"delivered_at"`
-	// This field is from variant [MessageEventV2].
-	DeviceFirstSeenAt time.Time `json:"device_first_seen_at"`
-	// This field is from variant [MessageEventV2].
-	DeviceID string `json:"device_id"`
-	// This field is from variant [MessageEventV2].
-	DeviceStatus MessageEventV2DeviceStatus `json:"device_status"`
+	SenderHandle      UnwrapWebhookEventUnionDataSenderHandle `json:"sender_handle"`
+	Service           string                                  `json:"service"`
+	DeliveredAt       time.Time                               `json:"delivered_at"`
+	DeviceFirstSeenAt time.Time                               `json:"device_first_seen_at"`
+	DeviceID          string                                  `json:"device_id"`
+	DeviceStatus      string                                  `json:"device_status"`
 	// This field is from variant [MessageEventV2].
 	Effect SchemasMessageEffect `json:"effect"`
 	// This field is from variant [MessageEventV2].
