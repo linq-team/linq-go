@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.78.0](https://github.com/linq-team/linq-go/compare/v0.77.5...v0.78.0) (2026-11-30)
+
+
+### Features
+
+* add device identification to webhooks for inbound messages and reactions ([ca73d2d](https://github.com/linq-team/linq-go/commit/ca73d2d41301f9acac4d2b2c41828b35d0d22537))
+
 ## [0.77.5](https://github.com/linq-team/linq-go/compare/v0.77.4...v0.77.5) (2026-11-24)
 
 
