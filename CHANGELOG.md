@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.78.2](https://github.com/linq-team/linq-go/compare/v0.78.1...v0.78.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* add device identification to message edit events ([72ca920](https://github.com/linq-team/linq-go/commit/72ca920407039916e9ba7595cdf1a787856ddb28))
+
 ## [0.78.1](https://github.com/linq-team/linq-go/compare/v0.78.0...v0.78.1) (2026-11-30)
 
 
