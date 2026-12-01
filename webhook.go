@@ -108,10 +108,10 @@ type MessageEventV2 struct {
 	// the device could not be identified.
 	DeviceFirstSeenAt time.Time `json:"device_first_seen_at" api:"nullable" format:"date-time"`
 	// An opaque identifier for the sending device, stable per device and the same
-	// across messages, reactions and poll votes from it. Pair it with `device_status`
-	// to tell a sender's devices apart, including after a new device has become
-	// `known`. Absent for SMS/RCS, for items from your own line, and when the device
-	// could not be identified.
+	// across messages, edits, reactions and poll votes from it. Pair it with
+	// `device_status` to tell a sender's devices apart, including after a new device
+	// has become `known`. Absent for SMS/RCS, for items from your own line, and when
+	// the device could not be identified.
 	DeviceID string `json:"device_id" api:"nullable"`
 	// The device a sender used, relative to devices we've seen from them before.
 	// `first_contact` = their first device (first message we've seen from this
@@ -622,10 +622,10 @@ type ReactionEventBase struct {
 	// the device could not be identified.
 	DeviceFirstSeenAt time.Time `json:"device_first_seen_at" api:"nullable" format:"date-time"`
 	// An opaque identifier for the sending device, stable per device and the same
-	// across messages, reactions and poll votes from it. Pair it with `device_status`
-	// to tell a sender's devices apart, including after a new device has become
-	// `known`. Absent for SMS/RCS, for items from your own line, and when the device
-	// could not be identified.
+	// across messages, edits, reactions and poll votes from it. Pair it with
+	// `device_status` to tell a sender's devices apart, including after a new device
+	// has become `known`. Absent for SMS/RCS, for items from your own line, and when
+	// the device could not be identified.
 	DeviceID string `json:"device_id" api:"nullable"`
 	// The device a sender used, relative to devices we've seen from them before.
 	// `first_contact` = their first device (first message we've seen from this
@@ -1412,10 +1412,11 @@ type MessageEditedWebhookEvent struct {
 	// Describes which part of a message was edited and when. Only text parts can be
 	// edited. Only available for subscriptions using `webhook_version: "2026-02-03"`.
 	//
-	// Unlike `message.received`, reactions and poll events, an edit does not carry
-	// `device_id`: we cannot yet identify the device an edit came from. Any device on
-	// the sender's Apple ID can edit a message, so the original message's `device_id`
-	// does not tell you who made the edit.
+	// On an inbound iMessage edit, `device_id`, `device_status` and
+	// `device_first_seen_at` describe the device that made the edit, which may differ
+	// from the device that sent the original message (any device on the sender's Apple
+	// ID can edit it). They are absent when that device could not be identified; they
+	// are never copied from the original message.
 	Data MessageEditedWebhookEventData `json:"data" api:"required"`
 	// Unique identifier for this event (for deduplication)
 	EventID string `json:"event_id" api:"required" format:"uuid"`
@@ -1486,10 +1487,11 @@ func (r *MessageEditedWebhookEvent) UnmarshalJSON(data []byte) error {
 // Describes which part of a message was edited and when. Only text parts can be
 // edited. Only available for subscriptions using `webhook_version: "2026-02-03"`.
 //
-// Unlike `message.received`, reactions and poll events, an edit does not carry
-// `device_id`: we cannot yet identify the device an edit came from. Any device on
-// the sender's Apple ID can edit a message, so the original message's `device_id`
-// does not tell you who made the edit.
+// On an inbound iMessage edit, `device_id`, `device_status` and
+// `device_first_seen_at` describe the device that made the edit, which may differ
+// from the device that sent the original message (any device on the sender's Apple
+// ID can edit it). They are absent when that device could not be identified; they
+// are never copied from the original message.
 type MessageEditedWebhookEventData struct {
 	// Message identifier
 	ID string `json:"id" api:"required" format:"uuid"`
@@ -1505,6 +1507,23 @@ type MessageEditedWebhookEventData struct {
 	Part MessageEditedWebhookEventDataPart `json:"part" api:"required"`
 	// The handle that sent (and edited) this message
 	SenderHandle shared.ChatHandle `json:"sender_handle" api:"required"`
+	// When the sending device was first seen for this sender (this item's time for a
+	// newly seen device). Absent for SMS/RCS, for items from your own line, and when
+	// the device could not be identified.
+	DeviceFirstSeenAt time.Time `json:"device_first_seen_at" api:"nullable" format:"date-time"`
+	// An opaque identifier for the sending device, stable per device and the same
+	// across messages, edits, reactions and poll votes from it. Pair it with
+	// `device_status` to tell a sender's devices apart, including after a new device
+	// has become `known`. Absent for SMS/RCS, for items from your own line, and when
+	// the device could not be identified.
+	DeviceID string `json:"device_id" api:"nullable"`
+	// The device a sender used, relative to devices we've seen from them before.
+	// `first_contact` = their first device (first message we've seen from this
+	// sender); `known` = a device we've seen before; `new` = a device we have NOT seen
+	// for a sender who already had one (the account/SIM-takeover signal).
+	//
+	// Any of "first_contact", "known", "new".
+	DeviceStatus string `json:"device_status" api:"nullable"`
 	// True when the edited message is on a zero-day-retention line. Behavior differs
 	// by `direction`: on an outbound edit, `part.text` is empty — you already saw the
 	// real edited text once, synchronously, in the edit API response, and Linq never
@@ -1513,15 +1532,18 @@ type MessageEditedWebhookEventData struct {
 	ZeroRetention bool `json:"zero_retention"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		ID            respjson.Field
-		Chat          respjson.Field
-		Direction     respjson.Field
-		EditedAt      respjson.Field
-		Part          respjson.Field
-		SenderHandle  respjson.Field
-		ZeroRetention respjson.Field
-		ExtraFields   map[string]respjson.Field
-		raw           string
+		ID                respjson.Field
+		Chat              respjson.Field
+		Direction         respjson.Field
+		EditedAt          respjson.Field
+		Part              respjson.Field
+		SenderHandle      respjson.Field
+		DeviceFirstSeenAt respjson.Field
+		DeviceID          respjson.Field
+		DeviceStatus      respjson.Field
+		ZeroRetention     respjson.Field
+		ExtraFields       map[string]respjson.Field
+		raw               string
 	} `json:"-"`
 }
 
@@ -1884,10 +1906,10 @@ type PollReceivedWebhookEventData struct {
 	// the device could not be identified.
 	DeviceFirstSeenAt time.Time `json:"device_first_seen_at" api:"nullable" format:"date-time"`
 	// An opaque identifier for the sending device, stable per device and the same
-	// across messages, reactions and poll votes from it. Pair it with `device_status`
-	// to tell a sender's devices apart, including after a new device has become
-	// `known`. Absent for SMS/RCS, for items from your own line, and when the device
-	// could not be identified.
+	// across messages, edits, reactions and poll votes from it. Pair it with
+	// `device_status` to tell a sender's devices apart, including after a new device
+	// has become `known`. Absent for SMS/RCS, for items from your own line, and when
+	// the device could not be identified.
 	DeviceID string `json:"device_id" api:"nullable"`
 	// The device a sender used, relative to devices we've seen from them before.
 	// `first_contact` = their first device (first message we've seen from this
@@ -2730,10 +2752,10 @@ type PollUpdatedWebhookEventData struct {
 	// the device could not be identified.
 	DeviceFirstSeenAt time.Time `json:"device_first_seen_at" api:"nullable" format:"date-time"`
 	// An opaque identifier for the sending device, stable per device and the same
-	// across messages, reactions and poll votes from it. Pair it with `device_status`
-	// to tell a sender's devices apart, including after a new device has become
-	// `known`. Absent for SMS/RCS, for items from your own line, and when the device
-	// could not be identified.
+	// across messages, edits, reactions and poll votes from it. Pair it with
+	// `device_status` to tell a sender's devices apart, including after a new device
+	// has become `known`. Absent for SMS/RCS, for items from your own line, and when
+	// the device could not be identified.
 	DeviceID string `json:"device_id" api:"nullable"`
 	// The device a sender used, relative to devices we've seen from them before.
 	// `first_contact` = their first device (first message we've seen from this
@@ -3146,10 +3168,10 @@ type PollVoteAddedWebhookEventData struct {
 	// the device could not be identified.
 	DeviceFirstSeenAt time.Time `json:"device_first_seen_at" api:"nullable" format:"date-time"`
 	// An opaque identifier for the sending device, stable per device and the same
-	// across messages, reactions and poll votes from it. Pair it with `device_status`
-	// to tell a sender's devices apart, including after a new device has become
-	// `known`. Absent for SMS/RCS, for items from your own line, and when the device
-	// could not be identified.
+	// across messages, edits, reactions and poll votes from it. Pair it with
+	// `device_status` to tell a sender's devices apart, including after a new device
+	// has become `known`. Absent for SMS/RCS, for items from your own line, and when
+	// the device could not be identified.
 	DeviceID string `json:"device_id" api:"nullable"`
 	// The device a sender used, relative to devices we've seen from them before.
 	// `first_contact` = their first device (first message we've seen from this
@@ -3295,10 +3317,10 @@ type PollVoteRemovedWebhookEventData struct {
 	// the device could not be identified.
 	DeviceFirstSeenAt time.Time `json:"device_first_seen_at" api:"nullable" format:"date-time"`
 	// An opaque identifier for the sending device, stable per device and the same
-	// across messages, reactions and poll votes from it. Pair it with `device_status`
-	// to tell a sender's devices apart, including after a new device has become
-	// `known`. Absent for SMS/RCS, for items from your own line, and when the device
-	// could not be identified.
+	// across messages, edits, reactions and poll votes from it. Pair it with
+	// `device_status` to tell a sender's devices apart, including after a new device
+	// has become `known`. Absent for SMS/RCS, for items from your own line, and when
+	// the device could not be identified.
 	DeviceID string `json:"device_id" api:"nullable"`
 	// The device a sender used, relative to devices we've seen from them before.
 	// `first_contact` = their first device (first message we've seen from this
