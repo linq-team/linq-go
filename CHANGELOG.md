@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.79.0](https://github.com/linq-team/linq-go/compare/v0.78.2...v0.79.0) (2026-12-02)
+
+
+### Features
+
+* clarify imessage media format conversions for inbound and outbound ([d91f1b1](https://github.com/linq-team/linq-go/commit/d91f1b1ac08165f8bc7fe15d4cb92676a1bbee45))
+
 ## [0.78.2](https://github.com/linq-team/linq-go/compare/v0.78.1...v0.78.2) (2026-12-01)
 
 
