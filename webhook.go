@@ -738,9 +738,13 @@ func (r *ReactionEventBaseSticker) UnmarshalJSON(data []byte) error {
 type SchemasMediaPartResponse struct {
 	// Unique attachment identifier
 	ID string `json:"id" api:"required" format:"uuid"`
-	// Original filename
+	// Filename of the attachment. On iMessage lines, an inbound HEIC, HEIF or TIFF
+	// image converted to JPEG ends in `.jpeg`, and a CAF voice memo converted to M4A
+	// ends in `.m4a`.
 	Filename string `json:"filename" api:"required"`
-	// MIME type of the file
+	// MIME type of the file as delivered. Inbound HEIC, HEIF and TIFF images are
+	// converted to `image/jpeg` on iMessage lines. See
+	// [Receiving Images and Audio](/channel/imessage/api/resources/attachments#receiving-images-and-audio).
 	MimeType string `json:"mime_type" api:"required"`
 	// File size in bytes
 	SizeBytes int64 `json:"size_bytes" api:"required"`
