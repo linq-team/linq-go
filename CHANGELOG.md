@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.79.1](https://github.com/linq-team/linq-go/compare/v0.79.0...v0.79.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* clarify ephemeral messages retention to fixed 24-hour window ([ff9f175](https://github.com/linq-team/linq-go/commit/ff9f17521ae46c23e827b8fc54f51adae7b13a2c))
+
 ## [0.79.0](https://github.com/linq-team/linq-go/compare/v0.78.2...v0.79.0) (2026-12-02)
 
 
