@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.79.3](https://github.com/linq-team/linq-go/compare/v0.79.2...v0.79.3) (2026-12-04)
+
+
+### Documentation
+
+* add link card expiry information ([8270424](https://github.com/linq-team/linq-go/commit/8270424e4a8e427847d18bf177faf3520e11ded3))
+
 ## [0.79.2](https://github.com/linq-team/linq-go/compare/v0.79.1...v0.79.2) (2026-12-04)
 
 
