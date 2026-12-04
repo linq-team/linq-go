@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.79.2](https://github.com/linq-team/linq-go/compare/v0.79.1...v0.79.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* remove calls api endpoints ([1f96eec](https://github.com/linq-team/linq-go/commit/1f96eec0abafd1b7f7c0d5fc7255c4d496d84abe))
+
 ## [0.79.1](https://github.com/linq-team/linq-go/compare/v0.79.0...v0.79.1) (2026-12-03)
 
 
