@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.79.4](https://github.com/linq-team/linq-go/compare/v0.79.3...v0.79.4) (2026-12-07)
+
+
+### Bug Fixes
+
+* clarify message failure behavior and deprecate error code 4006 ([1e53891](https://github.com/linq-team/linq-go/commit/1e538917e9f90414f1b4ba2805ddb83510560ce1))
+
 ## [0.79.3](https://github.com/linq-team/linq-go/compare/v0.79.2...v0.79.3) (2026-12-04)
 
 
