@@ -1278,9 +1278,9 @@ type MessageFailedWebhookEvent struct {
 	// [WebhookErrorCode](#/components/schemas/WebhookErrorCode) for the full error
 	// code reference.
 	//
-	// This event can follow `message.sent`. The message can still be delivered after
-	// this event fires, most often with code 4006 — a `message.delivered` webhook for
-	// the same message ID may follow.
+	// This event can follow `message.sent`. In rare cases the message can still be
+	// delivered after this event fires — a `message.delivered` webhook for the same
+	// message ID may follow.
 	Data MessageFailedWebhookEventData `json:"data" api:"required"`
 	// Unique identifier for this event (for deduplication)
 	EventID string `json:"event_id" api:"required" format:"uuid"`
@@ -1350,15 +1350,15 @@ func (r *MessageFailedWebhookEvent) UnmarshalJSON(data []byte) error {
 // [WebhookErrorCode](#/components/schemas/WebhookErrorCode) for the full error
 // code reference.
 //
-// This event can follow `message.sent`. The message can still be delivered after
-// this event fires, most often with code 4006 — a `message.delivered` webhook for
-// the same message ID may follow.
+// This event can follow `message.sent`. In rare cases the message can still be
+// delivered after this event fires — a `message.delivered` webhook for the same
+// message ID may follow.
 type MessageFailedWebhookEventData struct {
 	// Error codes in webhook failure events. The possible set varies by event:
-	// message.failed and poll.failed can carry 3007, 4001, 4002, 4005, 4006, 4007, or
-	// 4008; the group update failure events (chat.group_name_update_failed,
-	// chat.group_icon_update_failed) carry 3007 or 4001; chat.background_update_failed
-	// carries 1005, 2011, 4001, or 5002.
+	// message.failed and poll.failed can carry 3007, 4001, 4002, 4005, 4007, or 4008
+	// (4006 is deprecated and no longer sent); the group update failure events
+	// (chat.group_name_update_failed, chat.group_icon_update_failed) carry 3007 or
+	// 4001; chat.background_update_failed carries 1005, 2011, 4001, or 5002.
 	Code int64 `json:"code" api:"required"`
 	// When the failure was detected
 	FailedAt time.Time `json:"failed_at" api:"required" format:"date-time"`
@@ -2999,10 +2999,10 @@ func (r *PollFailedWebhookEventDataChat) UnmarshalJSON(data []byte) error {
 
 type PollFailedWebhookEventDataError struct {
 	// Error codes in webhook failure events. The possible set varies by event:
-	// message.failed and poll.failed can carry 3007, 4001, 4002, 4005, 4006, 4007, or
-	// 4008; the group update failure events (chat.group_name_update_failed,
-	// chat.group_icon_update_failed) carry 3007 or 4001; chat.background_update_failed
-	// carries 1005, 2011, 4001, or 5002.
+	// message.failed and poll.failed can carry 3007, 4001, 4002, 4005, 4007, or 4008
+	// (4006 is deprecated and no longer sent); the group update failure events
+	// (chat.group_name_update_failed, chat.group_icon_update_failed) carry 3007 or
+	// 4001; chat.background_update_failed carries 1005, 2011, 4001, or 5002.
 	Code    int64  `json:"code" api:"required"`
 	Message string `json:"message" api:"required"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
@@ -4134,10 +4134,10 @@ type ChatGroupNameUpdateFailedWebhookEventData struct {
 	// Chat identifier (UUID) of the group chat
 	ChatID string `json:"chat_id" api:"required"`
 	// Error codes in webhook failure events. The possible set varies by event:
-	// message.failed and poll.failed can carry 3007, 4001, 4002, 4005, 4006, 4007, or
-	// 4008; the group update failure events (chat.group_name_update_failed,
-	// chat.group_icon_update_failed) carry 3007 or 4001; chat.background_update_failed
-	// carries 1005, 2011, 4001, or 5002.
+	// message.failed and poll.failed can carry 3007, 4001, 4002, 4005, 4007, or 4008
+	// (4006 is deprecated and no longer sent); the group update failure events
+	// (chat.group_name_update_failed, chat.group_icon_update_failed) carry 3007 or
+	// 4001; chat.background_update_failed carries 1005, 2011, 4001, or 5002.
 	ErrorCode int64 `json:"error_code" api:"required"`
 	// When the failure was detected
 	FailedAt time.Time `json:"failed_at" api:"required" format:"date-time"`
@@ -4238,10 +4238,10 @@ type ChatGroupIconUpdateFailedWebhookEventData struct {
 	// Chat identifier (UUID) of the group chat
 	ChatID string `json:"chat_id" api:"required"`
 	// Error codes in webhook failure events. The possible set varies by event:
-	// message.failed and poll.failed can carry 3007, 4001, 4002, 4005, 4006, 4007, or
-	// 4008; the group update failure events (chat.group_name_update_failed,
-	// chat.group_icon_update_failed) carry 3007 or 4001; chat.background_update_failed
-	// carries 1005, 2011, 4001, or 5002.
+	// message.failed and poll.failed can carry 3007, 4001, 4002, 4005, 4007, or 4008
+	// (4006 is deprecated and no longer sent); the group update failure events
+	// (chat.group_name_update_failed, chat.group_icon_update_failed) carry 3007 or
+	// 4001; chat.background_update_failed carries 1005, 2011, 4001, or 5002.
 	ErrorCode int64 `json:"error_code" api:"required"`
 	// When the failure was detected
 	FailedAt time.Time `json:"failed_at" api:"required" format:"date-time"`
@@ -4686,10 +4686,10 @@ type ChatBackgroundUpdateFailedWebhookEventData struct {
 	// Chat identifier (UUID) whose background update failed
 	ChatID string `json:"chat_id" api:"required"`
 	// Error codes in webhook failure events. The possible set varies by event:
-	// message.failed and poll.failed can carry 3007, 4001, 4002, 4005, 4006, 4007, or
-	// 4008; the group update failure events (chat.group_name_update_failed,
-	// chat.group_icon_update_failed) carry 3007 or 4001; chat.background_update_failed
-	// carries 1005, 2011, 4001, or 5002.
+	// message.failed and poll.failed can carry 3007, 4001, 4002, 4005, 4007, or 4008
+	// (4006 is deprecated and no longer sent); the group update failure events
+	// (chat.group_name_update_failed, chat.group_icon_update_failed) carry 3007 or
+	// 4001; chat.background_update_failed carries 1005, 2011, 4001, or 5002.
 	ErrorCode int64 `json:"error_code" api:"required"`
 	// When the failure was detected
 	FailedAt time.Time `json:"failed_at" api:"required" format:"date-time"`
