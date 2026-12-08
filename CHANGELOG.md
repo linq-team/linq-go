@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.80.0](https://github.com/linq-team/linq-go/compare/v0.79.4...v0.80.0) (2026-12-08)
+
+
+### Features
+
+* add subject line support for messages ([9fc5771](https://github.com/linq-team/linq-go/commit/9fc5771b33f4a67d8c5709c1cd3a4594a5c76e39))
+
 ## [0.79.4](https://github.com/linq-team/linq-go/compare/v0.79.3...v0.79.4) (2026-12-07)
 
 
