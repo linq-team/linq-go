@@ -144,6 +144,10 @@ type MessageEventV2 struct {
 	ReplyTo MessageEventV2ReplyTo `json:"reply_to" api:"nullable"`
 	// When the message was sent. Null if not yet sent.
 	SentAt time.Time `json:"sent_at" api:"nullable" format:"date-time"`
+	// Subject line of the message, shown in bold above the text. Null if none. Only
+	// iMessage and MMS support a subject. RCS does not: a subject sent over RCS
+	// arrives merged into the text as its first line.
+	Subject string `json:"subject" api:"nullable"`
 	// True when this message was sent on a zero-day-retention line. `parts` is always
 	// empty in that case — Linq never persists this message's content, so there is
 	// nothing to include here, not even a count or type of what was sent.
@@ -167,6 +171,7 @@ type MessageEventV2 struct {
 		ReconciledAt      respjson.Field
 		ReplyTo           respjson.Field
 		SentAt            respjson.Field
+		Subject           respjson.Field
 		ZeroRetention     respjson.Field
 		ExtraFields       map[string]respjson.Field
 		raw               string
@@ -23300,9 +23305,11 @@ type UnwrapWebhookEventUnionData struct {
 	// This field is from variant [MessageEventV2].
 	ReconciledAt time.Time `json:"reconciled_at"`
 	// This field is from variant [MessageEventV2].
-	ReplyTo       MessageEventV2ReplyTo `json:"reply_to"`
-	SentAt        time.Time             `json:"sent_at"`
-	ZeroRetention bool                  `json:"zero_retention"`
+	ReplyTo MessageEventV2ReplyTo `json:"reply_to"`
+	SentAt  time.Time             `json:"sent_at"`
+	// This field is from variant [MessageEventV2].
+	Subject       string `json:"subject"`
+	ZeroRetention bool   `json:"zero_retention"`
 	// This field is from variant [MessageFailedWebhookEventData].
 	Code     int64     `json:"code"`
 	FailedAt time.Time `json:"failed_at"`
@@ -23663,6 +23670,7 @@ type UnwrapWebhookEventUnionData struct {
 		ReconciledAt           respjson.Field
 		ReplyTo                respjson.Field
 		SentAt                 respjson.Field
+		Subject                respjson.Field
 		ZeroRetention          respjson.Field
 		Code                   respjson.Field
 		FailedAt               respjson.Field

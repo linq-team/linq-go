@@ -73,6 +73,7 @@ func TestChatNewWithOptionalParams(t *testing.T) {
 				MessageID: "550e8400-e29b-41d4-a716-446655440000",
 				PartIndex: linqgo.Int(0),
 			},
+			Subject: linqgo.String("Your order has shipped"),
 		},
 		To:             []string{"+12052532136"},
 		ForceNotify:    linqgo.Bool(false),

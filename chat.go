@@ -127,7 +127,7 @@ type ChatService struct {
 	// | ----------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 	// | Retention               | Retained per the standard message-retention policy | **Hard backstop: 24 hours** from when the message is created                                                                                                                                                                                                                                                                               |
 	// | After expiry            | Message stays retrievable                          | Message content is no longer retrievable — `GET /v3/messages/{messageId}` returns `404` and it no longer appears in `GET /v3/chats/{chatId}/messages`                                                                                                                                                                                      |
-	// | Content on expiry       | N/A                                                | Text, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window                                                                                                         |
+	// | Content on expiry       | N/A                                                | Text, subject, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window                                                                                                |
 	// | Attachments             | Retained                                           | Media sent on the **ephemeral attachments tier** is removed on its own storage backstop — within roughly 24–48 hours of upload — independently of the message window, so it can outlast the 24-hour message window. Attachments on the persistent tier (including pre-uploads via `POST /v3/attachments`) are kept until you `DELETE` them |
 	// | Cross-partner isolation | Enforced                                           | Enforced                                                                                                                                                                                                                                                                                                                                   |
 	//
@@ -275,7 +275,7 @@ type ChatService struct {
 	// | ----------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 	// | Retention               | Retained per the standard message-retention policy | **Hard backstop: 24 hours** from when the message is created                                                                                                                                                                                                                                                                               |
 	// | After expiry            | Message stays retrievable                          | Message content is no longer retrievable — `GET /v3/messages/{messageId}` returns `404` and it no longer appears in `GET /v3/chats/{chatId}/messages`                                                                                                                                                                                      |
-	// | Content on expiry       | N/A                                                | Text, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window                                                                                                         |
+	// | Content on expiry       | N/A                                                | Text, subject, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window                                                                                                |
 	// | Attachments             | Retained                                           | Media sent on the **ephemeral attachments tier** is removed on its own storage backstop — within roughly 24–48 hours of upload — independently of the message window, so it can outlast the 24-hour message window. Attachments on the persistent tier (including pre-uploads via `POST /v3/attachments`) are kept until you `DELETE` them |
 	// | Cross-partner isolation | Enforced                                           | Enforced                                                                                                                                                                                                                                                                                                                                   |
 	//
@@ -452,7 +452,8 @@ func NewChatService(opts ...option.RequestOption) (r ChatService) {
 // cannot be a link. The request is rejected with `400` (error code `1005`) when:
 //
 // - The message contains a `link` part (explicit rich-preview link), or
-// - Any `text` part contains a URL.
+// - Any `text` part contains a URL, or
+// - The `subject` contains a URL.
 //
 // This rule applies only to `POST /v3/chats`. Follow-up messages on an existing
 // chat (`POST /v3/chats/{chatId}/messages`) are not subject to this restriction.
@@ -939,6 +940,12 @@ type MessageContentParam struct {
 	// ephemeral message that has since expired — returns 404; the message is never
 	// resent.
 	IdempotencyKey param.Opt[string] `json:"idempotency_key,omitzero"`
+	// Optional subject line, shown in bold above the message text. Supported on
+	// iMessage and MMS only; SMS has no subject, so it is sent as MMS. **RCS does not
+	// support a subject**: on RCS it is merged into the text as its first line, not
+	// shown as a subject. Requires at least one `text` part; a subject with only media
+	// is rejected with `400`.
+	Subject param.Opt[string] `json:"subject,omitzero"`
 	// iMessage effect to apply to this message (screen or bubble effect)
 	Effect MessageEffectParam `json:"effect,omitzero"`
 	// Invokes an action on an experience — a third party that renders inside Linq's

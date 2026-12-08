@@ -81,7 +81,7 @@ import (
 // | ----------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 // | Retention               | Retained per the standard message-retention policy | **Hard backstop: 24 hours** from when the message is created                                                                                                                                                                                                                                                                               |
 // | After expiry            | Message stays retrievable                          | Message content is no longer retrievable — `GET /v3/messages/{messageId}` returns `404` and it no longer appears in `GET /v3/chats/{chatId}/messages`                                                                                                                                                                                      |
-// | Content on expiry       | N/A                                                | Text, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window                                                                                                         |
+// | Content on expiry       | N/A                                                | Text, subject, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window                                                                                                |
 // | Attachments             | Retained                                           | Media sent on the **ephemeral attachments tier** is removed on its own storage backstop — within roughly 24–48 hours of upload — independently of the message window, so it can outlast the 24-hour message window. Attachments on the persistent tier (including pre-uploads via `POST /v3/attachments`) are kept until you `DELETE` them |
 // | Cross-partner isolation | Enforced                                           | Enforced                                                                                                                                                                                                                                                                                                                                   |
 //
@@ -198,7 +198,7 @@ type MessageService struct {
 	// | ----------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 	// | Retention               | Retained per the standard message-retention policy | **Hard backstop: 24 hours** from when the message is created                                                                                                                                                                                                                                                                               |
 	// | After expiry            | Message stays retrievable                          | Message content is no longer retrievable — `GET /v3/messages/{messageId}` returns `404` and it no longer appears in `GET /v3/chats/{chatId}/messages`                                                                                                                                                                                      |
-	// | Content on expiry       | N/A                                                | Text, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window                                                                                                         |
+	// | Content on expiry       | N/A                                                | Text, subject, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window                                                                                                |
 	// | Attachments             | Retained                                           | Media sent on the **ephemeral attachments tier** is removed on its own storage backstop — within roughly 24–48 hours of upload — independently of the message window, so it can outlast the 24-hour message window. Attachments on the persistent tier (including pre-uploads via `POST /v3/attachments`) are kept until you `DELETE` them |
 	// | Cross-partner isolation | Enforced                                           | Enforced                                                                                                                                                                                                                                                                                                                                   |
 	//
@@ -337,7 +337,8 @@ func (r *MessageService) Get(ctx context.Context, messageID string, opts ...opti
 // Edit the text content of a specific part of a previously sent message.
 //
 // **Note:** A message can be edited up to 5 times, and only within 15 minutes of
-// when it was originally sent.
+// when it was originally sent. Editing a message sent with a `subject` is not
+// supported; the request returns `400`.
 func (r *MessageService) Update(ctx context.Context, messageID string, body MessageUpdateParams, opts ...option.RequestOption) (res *Message, err error) {
 	opts = slices.Concat(r.Options, opts)
 	if messageID == "" {
@@ -574,6 +575,11 @@ type Message struct {
 	//
 	// Any of "iMessage", "SMS", "RCS".
 	Service shared.ServiceType `json:"service" api:"nullable"`
+	// Subject line of the message, shown in bold above the text. Null when the message
+	// has none. Only iMessage and MMS support a subject. RCS does not: a subject sent
+	// over RCS arrives merged into the text as its first line, and inbound RCS
+	// messages never have one.
+	Subject string `json:"subject" api:"nullable"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		ID               respjson.Field
@@ -595,6 +601,7 @@ type Message struct {
 		ReplyTo          respjson.Field
 		SentAt           respjson.Field
 		Service          respjson.Field
+		Subject          respjson.Field
 		ExtraFields      map[string]respjson.Field
 		raw              string
 	} `json:"-"`
