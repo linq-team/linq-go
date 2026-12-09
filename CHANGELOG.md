@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.81.0](https://github.com/linq-team/linq-go/compare/v0.80.1...v0.81.0) (2026-12-09)
+
+
+### Features
+
+* add rcs tapback emoji support details ([4849f80](https://github.com/linq-team/linq-go/commit/4849f80e9853a0113e2aee4c18216ccacabb1a9b))
+
 ## [0.80.1](https://github.com/linq-team/linq-go/compare/v0.80.0...v0.80.1) (2026-12-08)
 
 
