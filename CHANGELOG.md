@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.81.2](https://github.com/linq-team/linq-go/compare/v0.81.1...v0.81.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* regenerate sdks with updated release automation ([852b45f](https://github.com/linq-team/linq-go/commit/852b45f1246692a385a624af647ec880c11e677e))
+
 ## [0.81.1](https://github.com/linq-team/linq-go/compare/v0.81.0...v0.81.1) (2026-12-10)
 
 
