@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.81.1](https://github.com/linq-team/linq-go/compare/v0.81.0...v0.81.1) (2026-12-10)
+
+
+### Chores
+
+* update release workflow to use app-based authentication ([c7615b5](https://github.com/linq-team/linq-go/commit/c7615b546807bacba80d167da1162900e2690369))
+
 ## [0.81.0](https://github.com/linq-team/linq-go/compare/v0.80.1...v0.81.0) (2026-12-09)
 
 
