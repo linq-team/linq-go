@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.82.0](https://github.com/linq-team/linq-go/compare/v0.81.2...v0.82.0) (2026-12-14)
+
+
+### Features
+
+* clarify delivery receipts and multi-part media behavior for sms/rcs ([9a5417f](https://github.com/linq-team/linq-go/commit/9a5417fe7adb3339535677a1e7b55250af11533d))
+
 ## [0.81.2](https://github.com/linq-team/linq-go/compare/v0.81.1...v0.81.2) (2026-12-10)
 
 
