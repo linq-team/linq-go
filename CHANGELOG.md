@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.82.2](https://github.com/linq-team/linq-go/compare/v0.82.1...v0.82.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* clarify attachment deletion behavior and cdn caching ([105f473](https://github.com/linq-team/linq-go/commit/105f473e658f0205869b212243d7e2033fceea70))
+
 ## [0.82.1](https://github.com/linq-team/linq-go/compare/v0.82.0...v0.82.1) (2026-12-17)
 
 
