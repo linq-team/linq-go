@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.82.1](https://github.com/linq-team/linq-go/compare/v0.82.0...v0.82.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* clarify group chat icon removal in update chat endpoint ([41144a4](https://github.com/linq-team/linq-go/commit/41144a44f2b81ffe1de9110df84c61216e24c4ee))
+
 ## [0.82.0](https://github.com/linq-team/linq-go/compare/v0.81.2...v0.82.0) (2026-12-14)
 
 
