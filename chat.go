@@ -494,7 +494,8 @@ func (r *ChatService) Get(ctx context.Context, chatID string, opts ...option.Req
 	return res, err
 }
 
-// Update chat properties such as display name and group chat icon.
+// Update chat properties such as display name and group chat icon. Send
+// `group_chat_icon: ""` to remove the group chat icon.
 //
 // Listen for `chat.group_name_updated`, `chat.group_icon_updated`,
 // `chat.group_name_update_failed`, or `chat.group_icon_update_failed` webhook
@@ -1694,8 +1695,10 @@ func (r *ChatNewParams) UnmarshalJSON(data []byte) error {
 type ChatUpdateParams struct {
 	// New display name for the chat (group chats only)
 	DisplayName param.Opt[string] `json:"display_name,omitzero"`
-	// URL of an image to set as the group chat icon (group chats only)
-	GroupChatIcon param.Opt[string] `json:"group_chat_icon,omitzero" format:"uri"`
+	// URL of an image to set as the group chat icon (group chats only). Send an empty
+	// string (`""`) to remove the current icon. The removal is confirmed by a
+	// `chat.group_icon_updated` webhook with a null `new_value`.
+	GroupChatIcon param.Opt[string] `json:"group_chat_icon,omitzero"`
 	paramObj
 }
 
