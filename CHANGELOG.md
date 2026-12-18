@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.83.0](https://github.com/linq-team/linq-go/compare/v0.82.2...v0.83.0) (2026-12-18)
+
+
+### Features
+
+* clarify idempotency behavior for failed messages and media handling ([e7e5ab8](https://github.com/linq-team/linq-go/commit/e7e5ab8d68bac0343634c83d75794e73972b1996))
+
 ## [0.82.2](https://github.com/linq-team/linq-go/compare/v0.82.1...v0.82.2) (2026-12-17)
 
 
