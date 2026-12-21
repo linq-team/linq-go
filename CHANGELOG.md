@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.84.0](https://github.com/linq-team/linq-go/compare/v0.83.0...v0.84.0) (2026-12-21)
+
+
+### Features
+
+* add rcs support to contact card sharing and management ([3efee59](https://github.com/linq-team/linq-go/commit/3efee593928e63339a682c1d0e415ba63209af71))
+
 ## [0.83.0](https://github.com/linq-team/linq-go/compare/v0.82.2...v0.83.0) (2026-12-18)
 
 
