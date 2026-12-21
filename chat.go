@@ -648,6 +648,9 @@ func (r *ChatService) SendVoicememo(ctx context.Context, chatID string, body Cha
 // line has no active contact card, the request is rejected with `404` (error code
 // `2012`, "Contact card not found").
 //
+// On an RCS line the card is sent into the chat as a `.vcf` contact attachment, an
+// ordinary outbound message that produces the usual message webhooks.
+//
 // Rate limited per chat: at most 1 share per chat every 5 minutes.
 func (r *ChatService) ShareContactCard(ctx context.Context, chatID string, opts ...option.RequestOption) (err error) {
 	opts = slices.Concat(r.Options, opts)
