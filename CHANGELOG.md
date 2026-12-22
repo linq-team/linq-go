@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.85.0](https://github.com/linq-team/linq-go/compare/v0.84.0...v0.85.0) (2026-12-22)
+
+
+### Features
+
+* improve routing header documentation for webhook delivery affinity ([bd97b37](https://github.com/linq-team/linq-go/commit/bd97b374435809bce8ff7cf97debd75b53ac5cfa))
+
 ## [0.84.0](https://github.com/linq-team/linq-go/compare/v0.83.0...v0.84.0) (2026-12-21)
 
 
