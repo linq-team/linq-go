@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.85.1](https://github.com/linq-team/linq-go/compare/v0.85.0...v0.85.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* clarify messaging guidance for flagged delivery line status ([4d98208](https://github.com/linq-team/linq-go/commit/4d982080cb35f4f7028b3614fed593f1dee8d87c))
+
 ## [0.85.0](https://github.com/linq-team/linq-go/compare/v0.84.0...v0.85.0) (2026-12-22)
 
 
