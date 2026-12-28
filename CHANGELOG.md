@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.85.2](https://github.com/linq-team/linq-go/compare/v0.85.1...v0.85.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* remove unsupported mime types from file attachment docs ([f56b369](https://github.com/linq-team/linq-go/commit/f56b3697b7bec16a1f90380f216f19a930ad5034))
+
 ## [0.85.1](https://github.com/linq-team/linq-go/compare/v0.85.0...v0.85.1) (2026-12-28)
 
 
