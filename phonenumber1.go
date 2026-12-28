@@ -269,9 +269,11 @@ type ReputationDriver struct {
 	//     2024), including a final courtesy message — to send one telling them they can
 	//     reply to resume, set override_optout: true on that single request.
 	//   - `flagged` — This line has a delivery problem. Our team can help move your
-	//     conversations to a working line. On a line with no recent conversations: This
-	//     line has a delivery problem. It has no recent conversations, so nothing needs
-	//     to move. Our team can help you get a working line.
+	//     conversations to a working line. Please don't message customers in bulk from
+	//     another number, because that can get the new line restricted too. On a line
+	//     with no recent conversations: This line has a delivery problem. It has no
+	//     recent conversations, so nothing needs to move. Our team can help you get a
+	//     working line.
 	//   - `other` — Fallback for a signal without dedicated partner copy.
 	//
 	// Any of "low_engagement", "overall_conversation_health", "volume_spike",
@@ -326,9 +328,11 @@ func (r *ReputationDriver) UnmarshalJSON(data []byte) error {
 //     2024), including a final courtesy message — to send one telling them they can
 //     reply to resume, set override_optout: true on that single request.
 //   - `flagged` — This line has a delivery problem. Our team can help move your
-//     conversations to a working line. On a line with no recent conversations: This
-//     line has a delivery problem. It has no recent conversations, so nothing needs
-//     to move. Our team can help you get a working line.
+//     conversations to a working line. Please don't message customers in bulk from
+//     another number, because that can get the new line restricted too. On a line
+//     with no recent conversations: This line has a delivery problem. It has no
+//     recent conversations, so nothing needs to move. Our team can help you get a
+//     working line.
 //   - `other` — Fallback for a signal without dedicated partner copy.
 type ReputationDriverKey string
 
