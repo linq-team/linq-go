@@ -429,7 +429,7 @@ func (r *AttachmentService) Delete(ctx context.Context, attachmentID string, opt
 // Supported MIME types for file attachments and media URLs.
 //
 // **Images:** image/jpeg, image/png, image/gif, image/heic, image/heif,
-// image/tiff, image/bmp, image/svg+xml, image/webp, image/x-icon
+// image/tiff, image/bmp, image/webp, image/x-icon
 //
 // **Videos:** video/mp4, video/quicktime, video/mpeg, video/mpeg2,
 // video/x-msvideo, video/3gpp
@@ -440,8 +440,7 @@ func (r *AttachmentService) Delete(ctx context.Context, attachmentID string, opt
 // **Wallet passes:** application/vnd.apple.pkpass
 //
 // **Documents:** application/pdf, text/plain, text/markdown, text/vcard, text/rtf,
-// text/csv, text/html, text/calendar, text/xml, application/json,
-// application/msword,
+// text/csv, text/calendar, application/json, application/msword,
 // application/vnd.openxmlformats-officedocument.wordprocessingml.document,
 // application/vnd.ms-excel,
 // application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
@@ -478,7 +477,6 @@ const (
 	SupportedContentTypeImageHeif                                                            SupportedContentType = "image/heif"
 	SupportedContentTypeImageTiff                                                            SupportedContentType = "image/tiff"
 	SupportedContentTypeImageBmp                                                             SupportedContentType = "image/bmp"
-	SupportedContentTypeImageSvgXml                                                          SupportedContentType = "image/svg+xml"
 	SupportedContentTypeImageWebp                                                            SupportedContentType = "image/webp"
 	SupportedContentTypeImageXIcon                                                           SupportedContentType = "image/x-icon"
 	SupportedContentTypeVideoMP4                                                             SupportedContentType = "video/mp4"
@@ -506,7 +504,6 @@ const (
 	SupportedContentTypeTextVcard                                                            SupportedContentType = "text/vcard"
 	SupportedContentTypeTextRtf                                                              SupportedContentType = "text/rtf"
 	SupportedContentTypeTextCsv                                                              SupportedContentType = "text/csv"
-	SupportedContentTypeTextHTML                                                             SupportedContentType = "text/html"
 	SupportedContentTypeTextCalendar                                                         SupportedContentType = "text/calendar"
 	SupportedContentTypeApplicationMsword                                                    SupportedContentType = "application/msword"
 	SupportedContentTypeApplicationVndOpenxmlformatsOfficedocumentWordprocessingmlDocument   SupportedContentType = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
@@ -518,7 +515,6 @@ const (
 	SupportedContentTypeApplicationXIworkNumbersSffnumbers                                   SupportedContentType = "application/x-iwork-numbers-sffnumbers"
 	SupportedContentTypeApplicationXIworkKeynoteSffkey                                       SupportedContentType = "application/x-iwork-keynote-sffkey"
 	SupportedContentTypeApplicationEpubZip                                                   SupportedContentType = "application/epub+zip"
-	SupportedContentTypeTextXml                                                              SupportedContentType = "text/xml"
 	SupportedContentTypeApplicationJson                                                      SupportedContentType = "application/json"
 	SupportedContentTypeApplicationZip                                                       SupportedContentType = "application/zip"
 	SupportedContentTypeApplicationXGzip                                                     SupportedContentType = "application/x-gzip"
@@ -578,7 +574,7 @@ type AttachmentGetResponse struct {
 	// Supported MIME types for file attachments and media URLs.
 	//
 	// **Images:** image/jpeg, image/png, image/gif, image/heic, image/heif,
-	// image/tiff, image/bmp, image/svg+xml, image/webp, image/x-icon
+	// image/tiff, image/bmp, image/webp, image/x-icon
 	//
 	// **Videos:** video/mp4, video/quicktime, video/mpeg, video/mpeg2,
 	// video/x-msvideo, video/3gpp
@@ -589,8 +585,7 @@ type AttachmentGetResponse struct {
 	// **Wallet passes:** application/vnd.apple.pkpass
 	//
 	// **Documents:** application/pdf, text/plain, text/markdown, text/vcard, text/rtf,
-	// text/csv, text/html, text/calendar, text/xml, application/json,
-	// application/msword,
+	// text/csv, text/calendar, application/json, application/msword,
 	// application/vnd.openxmlformats-officedocument.wordprocessingml.document,
 	// application/vnd.ms-excel,
 	// application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
@@ -619,20 +614,20 @@ type AttachmentGetResponse struct {
 	// **Unsupported:** FLAC, OGG, and executable files are explicitly rejected.
 	//
 	// Any of "image/jpeg", "image/png", "image/gif", "image/heic", "image/heif",
-	// "image/tiff", "image/bmp", "image/svg+xml", "image/webp", "image/x-icon",
-	// "video/mp4", "video/quicktime", "video/mpeg", "video/mpeg2", "video/x-m4v",
+	// "image/tiff", "image/bmp", "image/webp", "image/x-icon", "video/mp4",
+	// "video/quicktime", "video/mpeg", "video/mpeg2", "video/x-m4v",
 	// "video/x-msvideo", "video/3gpp", "audio/mpeg", "audio/mp3", "audio/x-m4a",
 	// "audio/mp4", "audio/x-caf", "audio/x-wav", "audio/x-aiff", "audio/aiff",
 	// "audio/aac", "audio/midi", "audio/amr", "application/pdf",
 	// "application/vnd.apple.pkpass", "text/plain", "text/markdown", "text/vcard",
-	// "text/rtf", "text/csv", "text/html", "text/calendar", "application/msword",
+	// "text/rtf", "text/csv", "text/calendar", "application/msword",
 	// "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 	// "application/vnd.ms-excel",
 	// "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
 	// "application/vnd.ms-powerpoint",
 	// "application/vnd.openxmlformats-officedocument.presentationml.presentation",
 	// "application/x-iwork-pages-sffpages", "application/x-iwork-numbers-sffnumbers",
-	// "application/x-iwork-keynote-sffkey", "application/epub+zip", "text/xml",
+	// "application/x-iwork-keynote-sffkey", "application/epub+zip",
 	// "application/json", "application/zip", "application/x-gzip".
 	ContentType SupportedContentType `json:"content_type" api:"required"`
 	// When the attachment was created
@@ -684,7 +679,7 @@ type AttachmentNewParams struct {
 	// Supported MIME types for file attachments and media URLs.
 	//
 	// **Images:** image/jpeg, image/png, image/gif, image/heic, image/heif,
-	// image/tiff, image/bmp, image/svg+xml, image/webp, image/x-icon
+	// image/tiff, image/bmp, image/webp, image/x-icon
 	//
 	// **Videos:** video/mp4, video/quicktime, video/mpeg, video/mpeg2,
 	// video/x-msvideo, video/3gpp
@@ -695,8 +690,7 @@ type AttachmentNewParams struct {
 	// **Wallet passes:** application/vnd.apple.pkpass
 	//
 	// **Documents:** application/pdf, text/plain, text/markdown, text/vcard, text/rtf,
-	// text/csv, text/html, text/calendar, text/xml, application/json,
-	// application/msword,
+	// text/csv, text/calendar, application/json, application/msword,
 	// application/vnd.openxmlformats-officedocument.wordprocessingml.document,
 	// application/vnd.ms-excel,
 	// application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
@@ -725,20 +719,20 @@ type AttachmentNewParams struct {
 	// **Unsupported:** FLAC, OGG, and executable files are explicitly rejected.
 	//
 	// Any of "image/jpeg", "image/png", "image/gif", "image/heic", "image/heif",
-	// "image/tiff", "image/bmp", "image/svg+xml", "image/webp", "image/x-icon",
-	// "video/mp4", "video/quicktime", "video/mpeg", "video/mpeg2", "video/x-m4v",
+	// "image/tiff", "image/bmp", "image/webp", "image/x-icon", "video/mp4",
+	// "video/quicktime", "video/mpeg", "video/mpeg2", "video/x-m4v",
 	// "video/x-msvideo", "video/3gpp", "audio/mpeg", "audio/mp3", "audio/x-m4a",
 	// "audio/mp4", "audio/x-caf", "audio/x-wav", "audio/x-aiff", "audio/aiff",
 	// "audio/aac", "audio/midi", "audio/amr", "application/pdf",
 	// "application/vnd.apple.pkpass", "text/plain", "text/markdown", "text/vcard",
-	// "text/rtf", "text/csv", "text/html", "text/calendar", "application/msword",
+	// "text/rtf", "text/csv", "text/calendar", "application/msword",
 	// "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 	// "application/vnd.ms-excel",
 	// "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
 	// "application/vnd.ms-powerpoint",
 	// "application/vnd.openxmlformats-officedocument.presentationml.presentation",
 	// "application/x-iwork-pages-sffpages", "application/x-iwork-numbers-sffnumbers",
-	// "application/x-iwork-keynote-sffkey", "application/epub+zip", "text/xml",
+	// "application/x-iwork-keynote-sffkey", "application/epub+zip",
 	// "application/json", "application/zip", "application/x-gzip".
 	ContentType SupportedContentType `json:"content_type,omitzero" api:"required"`
 	// Name of the file to upload
