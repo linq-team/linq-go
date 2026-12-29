@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.87.1](https://github.com/linq-team/linq-go/compare/v0.87.0...v0.87.1) (2026-12-29)
+
+
+### Documentation
+
+* add section about handling missing attachments in received messages ([c40635b](https://github.com/linq-team/linq-go/commit/c40635b7a6c20affcef5efd203e2cfc28382ed09))
+
 ## [0.87.0](https://github.com/linq-team/linq-go/compare/v0.86.0...v0.87.0) (2026-12-29)
 
 
