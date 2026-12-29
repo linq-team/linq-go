@@ -5,7 +5,7 @@
 
 ### Documentation
 
-* clarify idempotency-key header usage and deprecate body parameter ([02c848e](https://github.com/linq-team/linq-go/commit/02c848e1ae348d48406c21b99672082cfefc8f98))
+* clarify idempotency-key header usage; the body parameter is still supported for backward compatibility ([02c848e](https://github.com/linq-team/linq-go/commit/02c848e1ae348d48406c21b99672082cfefc8f98))
 
 ## [0.87.1](https://github.com/linq-team/linq-go/compare/v0.87.0...v0.87.1) (2026-12-29)
 
