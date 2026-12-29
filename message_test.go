@@ -81,7 +81,6 @@ func TestMessageNewWithOptionalParams(t *testing.T) {
 		ExcludeFrom:    []string{"+12052535597"},
 		ForceNotify:    linqgo.Bool(false),
 		OverrideOptout: linqgo.Bool(false),
-		IdempotencyKey: linqgo.String("send-abc123xyz"),
 	})
 	if err != nil {
 		var apierr *linqgo.Error

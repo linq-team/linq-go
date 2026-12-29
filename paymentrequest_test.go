@@ -48,7 +48,6 @@ func TestPaymentRequestNewWithOptionalParams(t *testing.T) {
 		Rail:            linqgo.PaymentRequestNewParamsRailStripe,
 		TrialEnd:        linqgo.Time(time.Now()),
 		TrialPeriodDays: linqgo.Int(14),
-		IdempotencyKey:  linqgo.String("pr-abc123xyz"),
 	})
 	if err != nil {
 		var apierr *linqgo.Error
