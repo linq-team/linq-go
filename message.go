@@ -311,13 +311,10 @@ func NewMessageService(opts ...option.RequestOption) (r MessageService) {
 // exactly as on the other send endpoints.
 //
 // Always responds `202 Accepted` — chat creation is incidental to the send.
-func (r *MessageService) New(ctx context.Context, params MessageNewParams, opts ...option.RequestOption) (res *MessageNewResponse, err error) {
-	if !param.IsOmitted(params.IdempotencyKey) {
-		opts = append(opts, option.WithHeader("Idempotency-Key", fmt.Sprintf("%v", params.IdempotencyKey.Value)))
-	}
+func (r *MessageService) New(ctx context.Context, body MessageNewParams, opts ...option.RequestOption) (res *MessageNewResponse, err error) {
 	opts = slices.Concat(r.Options, opts)
 	path := "v3/messages"
-	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, params, &res, opts...)
+	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
 
@@ -1173,8 +1170,7 @@ type MessageNewParams struct {
 	// Applies to this request only: the opt-out stays in place, so the next send
 	// without this flag is rejected again. Every override is recorded against your API
 	// key.
-	OverrideOptout param.Opt[bool]   `json:"override_optout,omitzero"`
-	IdempotencyKey param.Opt[string] `header:"Idempotency-Key,omitzero" json:"-"`
+	OverrideOptout param.Opt[bool] `json:"override_optout,omitzero"`
 	// Text-only fallback that **replaces** `message` ONLY on the failover branch —
 	// when a chat with these recipients already existed but its line was flagged, so a
 	// new chat is created on a fresh line. On that branch this text is sent as the

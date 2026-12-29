@@ -239,13 +239,10 @@ func NewPaymentRequestService(opts ...option.RequestOption) (r PaymentRequestSer
 // In either mode, pass `customer_id` to attach the request to an **existing
 // Customer** on your connected account instead of creating a new one — see
 // _Pre-created customers_ in the tag overview.
-func (r *PaymentRequestService) New(ctx context.Context, params PaymentRequestNewParams, opts ...option.RequestOption) (res *PaymentRequest, err error) {
-	if !param.IsOmitted(params.IdempotencyKey) {
-		opts = append(opts, option.WithHeader("Idempotency-Key", fmt.Sprintf("%v", params.IdempotencyKey.Value)))
-	}
+func (r *PaymentRequestService) New(ctx context.Context, body PaymentRequestNewParams, opts ...option.RequestOption) (res *PaymentRequest, err error) {
 	opts = slices.Concat(r.Options, opts)
 	path := "v3/payment_requests"
-	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, params, &res, opts...)
+	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
 
@@ -550,8 +547,7 @@ type PaymentRequestNewParams struct {
 	// recipient's card is still collected at checkout (Apple Pay or card), saved to
 	// the subscription, and first charged when the trial ends. Mutually exclusive with
 	// `trial_end`.
-	TrialPeriodDays param.Opt[int64]  `json:"trial_period_days,omitzero"`
-	IdempotencyKey  param.Opt[string] `header:"Idempotency-Key,omitzero" json:"-"`
+	TrialPeriodDays param.Opt[int64] `json:"trial_period_days,omitzero"`
 	// Subscription mode only. The coupon or promotion code to apply to this
 	// subscription payment. Currently, only accept one coupon or one promo code.
 	Discount PaymentRequestNewParamsDiscount `json:"discount,omitzero"`
