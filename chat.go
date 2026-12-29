@@ -939,10 +939,13 @@ const (
 // `MSMessage` cannot coexist with text), so copy and a card are two sends, not
 // one.
 type MessageContentParam struct {
-	// Optional idempotency key for this message. Use this to prevent duplicate sends
-	// of the same message. Reusing the key of a message that failed sends it again.
-	// Reusing a key whose message was deleted — or was an ephemeral message that has
-	// since expired — returns 404; the message is never resent.
+	// Supported for backward compatibility. Use the `Idempotency-Key` header in new
+	// code. If both are set, this key is used.
+	//
+	// Prevents duplicate sends of the same message. Reusing the key of a message that
+	// failed sends it again. Reusing a key whose message was deleted — or was an
+	// ephemeral message that has since expired — returns 404; the message is never
+	// resent.
 	IdempotencyKey param.Opt[string] `json:"idempotency_key,omitzero"`
 	// Optional subject line, shown in bold above the message text. Supported on
 	// iMessage and MMS only; SMS has no subject, so it is sent as MMS. **RCS does not

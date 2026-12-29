@@ -281,8 +281,10 @@ func (r *ChatPollNewParams) UnmarshalJSON(data []byte) error {
 // The property Options is required.
 type ChatPollNewParamsPoll struct {
 	Options []ChatPollNewParamsPollOption `json:"options,omitzero" api:"required"`
-	// Optional key to deduplicate the poll creation. A repeat with the same key
-	// returns the first poll and does not send it again.
+	// Supported for backward compatibility. Use the `Idempotency-Key` header in new
+	// code. If both are set, this key is used.
+	//
+	// A repeat with the same key returns the first poll and does not send it again.
 	IdempotencyKey param.Opt[string] `json:"idempotency_key,omitzero"`
 	paramObj
 }
