@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.87.0](https://github.com/linq-team/linq-go/compare/v0.86.0...v0.87.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* send one idempotency key per call; set it in request options
+
+### Features
+
+* send one idempotency key per call; set it in request options ([3d87788](https://github.com/linq-team/linq-go/commit/3d877883dcc68de37f6e7a29161cb4cdad82bae6))
+
 ## [0.86.0](https://github.com/linq-team/linq-go/compare/v0.85.2...v0.86.0) (2026-12-29)
 
 
