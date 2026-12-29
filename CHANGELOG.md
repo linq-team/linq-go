@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.87.3](https://github.com/linq-team/linq-go/compare/v0.87.2...v0.87.3) (2026-12-29)
+
+
+### Bug Fixes
+
+* clarify imessage capability check behavior and error handling ([7fe44c3](https://github.com/linq-team/linq-go/commit/7fe44c3aad1ca8df8eba32550e3fac0c5013c0d3))
+
 ## [0.87.2](https://github.com/linq-team/linq-go/compare/v0.87.1...v0.87.2) (2026-12-29)
 
 
