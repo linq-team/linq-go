@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.86.0](https://github.com/linq-team/linq-go/compare/v0.85.2...v0.86.0) (2026-12-29)
+
+
+### Features
+
+* add idempotency key support to send endpoints ([e245a64](https://github.com/linq-team/linq-go/commit/e245a649143802082882d72b898c419f06076e55))
+
 ## [0.85.2](https://github.com/linq-team/linq-go/compare/v0.85.1...v0.85.2) (2026-12-28)
 
 
