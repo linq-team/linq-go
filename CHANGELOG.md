@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.89.0](https://github.com/linq-team/linq-go/compare/v0.88.1...v0.89.0) (2026-12-30)
+
+
+### Features
+
+* add line_type parameter to control imessage or rcs preference ([863fc39](https://github.com/linq-team/linq-go/commit/863fc398373578a547137f5403e7916595b34602))
+
 ## [0.88.1](https://github.com/linq-team/linq-go/compare/v0.88.0...v0.88.1) (2026-12-30)
 
 
