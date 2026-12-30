@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.88.1](https://github.com/linq-team/linq-go/compare/v0.88.0...v0.88.1) (2026-12-30)
+
+
+### Chores
+
+* update example request parameters in readme ([7cb9e9a](https://github.com/linq-team/linq-go/commit/7cb9e9a75bf675fbbbc94c7e618ce17c4c34e04a))
+
 ## [0.88.0](https://github.com/linq-team/linq-go/compare/v0.87.3...v0.88.0) (2026-12-30)
 
 
