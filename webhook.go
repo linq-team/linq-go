@@ -1367,6 +1367,10 @@ type MessageFailedWebhookEventData struct {
 	Code int64 `json:"code" api:"required"`
 	// When the failure was detected
 	FailedAt time.Time `json:"failed_at" api:"required" format:"date-time"`
+	// The chat the failed message belongs to, in the same shape as `chat` on the other
+	// message webhooks. `is_group` and `health_status` are absent when the chat could
+	// not be loaded.
+	Chat MessageFailedWebhookEventDataChat `json:"chat"`
 	// Chat identifier (UUID)
 	ChatID string `json:"chat_id"`
 	// Opaque diagnostic code identifying the specific failure class within `code`.
@@ -1393,6 +1397,7 @@ type MessageFailedWebhookEventData struct {
 	JSON struct {
 		Code             respjson.Field
 		FailedAt         respjson.Field
+		Chat             respjson.Field
 		ChatID           respjson.Field
 		DetailCode       respjson.Field
 		MessageID        respjson.Field
@@ -1407,6 +1412,106 @@ type MessageFailedWebhookEventData struct {
 // Returns the unmodified JSON received from the API
 func (r MessageFailedWebhookEventData) RawJSON() string { return r.JSON.raw }
 func (r *MessageFailedWebhookEventData) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+// The chat the failed message belongs to, in the same shape as `chat` on the other
+// message webhooks. `is_group` and `health_status` are absent when the chat could
+// not be loaded.
+type MessageFailedWebhookEventDataChat struct {
+	// Chat identifier
+	ID string `json:"id" format:"uuid"`
+	// **[BETA]** Current health for a chat. Always present — chats start at `HEALTHY`
+	// and may shift based on engagement and delivery signals on the conversation. Many
+	// `AT_RISK` or `CRITICAL` chats on a single line increase the risk of line
+	// flagging.
+	//
+	// Switch on `status` to surface chat and line health in your UI — the enum is the
+	// long-term contract. Each status carries a `doc_url` that deep-links to the
+	// relevant section of the Chat Health guide. To gate a send, act on the response
+	// rather than the status: a `403` is the authoritative answer.
+	//
+	// See the [Chat Health guide](/channel/imessage/guides/chats/chat-health) for what
+	// each status means and how to react.
+	HealthStatus MessageFailedWebhookEventDataChatHealthStatus `json:"health_status"`
+	// Whether this is a group chat
+	IsGroup bool `json:"is_group"`
+	// Your phone number's handle, i.e. the line the message failed on. Always has
+	// is_me=true.
+	OwnerHandle shared.ChatHandle `json:"owner_handle"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		ID           respjson.Field
+		HealthStatus respjson.Field
+		IsGroup      respjson.Field
+		OwnerHandle  respjson.Field
+		ExtraFields  map[string]respjson.Field
+		raw          string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r MessageFailedWebhookEventDataChat) RawJSON() string { return r.JSON.raw }
+func (r *MessageFailedWebhookEventDataChat) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+// **[BETA]** Current health for a chat. Always present — chats start at `HEALTHY`
+// and may shift based on engagement and delivery signals on the conversation. Many
+// `AT_RISK` or `CRITICAL` chats on a single line increase the risk of line
+// flagging.
+//
+// Switch on `status` to surface chat and line health in your UI — the enum is the
+// long-term contract. Each status carries a `doc_url` that deep-links to the
+// relevant section of the Chat Health guide. To gate a send, act on the response
+// rather than the status: a `403` is the authoritative answer.
+//
+// See the [Chat Health guide](/channel/imessage/guides/chats/chat-health) for what
+// each status means and how to react.
+type MessageFailedWebhookEventDataChatHealthStatus struct {
+	// Deep-link to the relevant section of the Chat Health guide for this status.
+	DocURL string `json:"doc_url" api:"required" format:"uri"`
+	// Current health bucket for the chat. See the
+	// [Chat Health guide](/channel/imessage/guides/chats/chat-health) for what each
+	// value means and how to react. `doc_url` deep-links to the relevant section.
+	//
+	// `OPTED_OUT` — the recipient sent `STOP`, `UNSUBSCRIBE`, `OPTOUT`, `CANCEL`,
+	// `END`, or `QUIT`. The keyword must be the whole trimmed message, never part of a
+	// longer one: `STOP` counts, `please stop` does not. Most keywords must match
+	// exactly, including case. `OPT OUT` is the exception — it matches in any casing,
+	// with or without the space or a hyphen, so `opt out`, `Opt-Out` and `optout` all
+	// count. It clears as soon as they reply again: any later message from them that
+	// is not itself an opt-out keyword opts them back in immediately — a reply in any
+	// conversation with you counts, the same way the block does.
+	//
+	// `OPTED_OUT` marks only the conversation the keyword arrived in. The block below
+	// is wider than the mark, so a conversation still reading `HEALTHY` can be blocked
+	// as well — gate on the `403`, not on the status. Group threads are never marked
+	// and are never blocked.
+	//
+	// Linq enforces this: while a recipient is opted out, every send to them is
+	// rejected with `403` (error code `2024`) before the message is queued, across
+	// every chat and every line on your account. Nothing is delivered, including a
+	// final courtesy message — to send one, set `override_optout: true` on that single
+	// request.
+	//
+	// Any of "HEALTHY", "AT_RISK", "CRITICAL", "OPTED_OUT".
+	Status string `json:"status" api:"required"`
+	// When this status last changed.
+	UpdatedAt time.Time `json:"updated_at" api:"required" format:"date-time"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		DocURL      respjson.Field
+		Status      respjson.Field
+		UpdatedAt   respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r MessageFailedWebhookEventDataChatHealthStatus) RawJSON() string { return r.JSON.raw }
+func (r *MessageFailedWebhookEventDataChatHealthStatus) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 
@@ -23279,11 +23384,11 @@ func (r *UnwrapWebhookEventUnion) UnmarshalJSON(data []byte) error {
 type UnwrapWebhookEventUnionData struct {
 	ID string `json:"id"`
 	// This field is a union of [MessageEventV2Chat],
-	// [MessageEditedWebhookEventDataChat], [PollReceivedWebhookEventDataChat],
-	// [PollSentWebhookEventDataChat], [PollDeliveredWebhookEventDataChat],
-	// [PollReadWebhookEventDataChat], [PollUpdatedWebhookEventDataChat],
-	// [PollFailedWebhookEventDataChat], [PollVoteAddedWebhookEventDataChat],
-	// [PollVoteRemovedWebhookEventDataChat],
+	// [MessageFailedWebhookEventDataChat], [MessageEditedWebhookEventDataChat],
+	// [PollReceivedWebhookEventDataChat], [PollSentWebhookEventDataChat],
+	// [PollDeliveredWebhookEventDataChat], [PollReadWebhookEventDataChat],
+	// [PollUpdatedWebhookEventDataChat], [PollFailedWebhookEventDataChat],
+	// [PollVoteAddedWebhookEventDataChat], [PollVoteRemovedWebhookEventDataChat],
 	// [ChatBackgroundUpdatedWebhookEventDataChat]
 	Chat      UnwrapWebhookEventUnionDataChat `json:"chat"`
 	Direction string                          `json:"direction"`
@@ -23779,6 +23884,7 @@ func (r *UnwrapWebhookEventUnionData) UnmarshalJSON(data []byte) error {
 type UnwrapWebhookEventUnionDataChat struct {
 	ID string `json:"id"`
 	// This field is a union of [MessageEventV2ChatHealthStatus],
+	// [MessageFailedWebhookEventDataChatHealthStatus],
 	// [MessageEditedWebhookEventDataChatHealthStatus]
 	HealthStatus UnwrapWebhookEventUnionDataChatHealthStatus `json:"health_status"`
 	IsGroup      bool                                        `json:"is_group"`
