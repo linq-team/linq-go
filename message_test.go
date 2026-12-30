@@ -80,6 +80,7 @@ func TestMessageNewWithOptionalParams(t *testing.T) {
 		},
 		ExcludeFrom:    []string{"+12052535597"},
 		ForceNotify:    linqgo.Bool(false),
+		LineType:       linqgo.MessageNewParamsLineTypeIMessage,
 		OverrideOptout: linqgo.Bool(false),
 	})
 	if err != nil {
