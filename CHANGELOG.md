@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.88.0](https://github.com/linq-team/linq-go/compare/v0.87.3...v0.88.0) (2026-12-30)
+
+
+### Features
+
+* add chat details to message failed webhook events ([bec4b1f](https://github.com/linq-team/linq-go/commit/bec4b1f9d1a63b2a4192c00d3034a80c8a5e11c8))
+
 ## [0.87.3](https://github.com/linq-team/linq-go/compare/v0.87.2...v0.87.3) (2026-12-29)
 
 
