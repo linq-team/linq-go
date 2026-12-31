@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.89.2](https://github.com/linq-team/linq-go/compare/v0.89.1...v0.89.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* clarify location timestamp represents phone report time ([161c940](https://github.com/linq-team/linq-go/commit/161c940b4a0253bed5ee470af39958c371b2a20e))
+
 ## [0.89.1](https://github.com/linq-team/linq-go/compare/v0.89.0...v0.89.1) (2026-12-31)
 
 
