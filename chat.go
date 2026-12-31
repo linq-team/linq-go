@@ -194,8 +194,9 @@ type ChatService struct {
 	//
 	// ### Freshness
 	//
-	// Each feature's `properties.updated_at` tells you when that participant's
-	// location was last updated — use it to judge freshness.
+	// Each feature's `properties.updated_at` tells you when that participant's phone
+	// reported the location — use it to judge freshness. If a phone is off or has no
+	// signal, you get its last known location with the time it had then.
 	//
 	// ### Polling guidance
 	//
