@@ -34,8 +34,9 @@ import (
 //
 // ### Freshness
 //
-// Each feature's `properties.updated_at` tells you when that participant's
-// location was last updated — use it to judge freshness.
+// Each feature's `properties.updated_at` tells you when that participant's phone
+// reported the location — use it to judge freshness. If a phone is off or has no
+// signal, you get its last known location with the time it had then.
 //
 // ### Polling guidance
 //
@@ -93,8 +94,8 @@ func NewChatLocationService(opts ...option.RequestOption) (r ChatLocationService
 // is available yet. If sharing started but this stays empty, see the **Location
 // Sharing** overview.
 //
-// Poll this endpoint to track a moving contact. `properties.updated_at` reflects
-// when each participant's location was last updated. There is no coordinate-update
+// Poll this endpoint to track a moving contact. `properties.updated_at` is when
+// each participant's phone reported the location. There is no coordinate-update
 // webhook. See the **Location Sharing** overview for polling guidance.
 func (r *ChatLocationService) Get(ctx context.Context, chatID string, opts ...option.RequestOption) (res *GetChatLocationResponse, err error) {
 	opts = slices.Concat(r.Options, opts)
@@ -246,7 +247,7 @@ type GetChatLocationResponseDataFeatureProperties struct {
 	Address string `json:"address"`
 	// City or locality name
 	Locality string `json:"locality"`
-	// When the location was last updated
+	// When the person's phone reported this location
 	UpdatedAt time.Time `json:"updated_at" format:"date-time"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
