@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.89.1](https://github.com/linq-team/linq-go/compare/v0.89.0...v0.89.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* clarify webhook target_url contains only scheme and host ([b0fd823](https://github.com/linq-team/linq-go/commit/b0fd823a49c93439b4fddfb8d5eb471dc23c6c6c))
+
 ## [0.89.0](https://github.com/linq-team/linq-go/compare/v0.88.1...v0.89.0) (2026-12-30)
 
 
