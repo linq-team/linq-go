@@ -8466,7 +8466,7 @@ type ZeroDayRetentionUpdatedWebhookEventDataWebhookSubscription struct {
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -8970,7 +8970,7 @@ type PhoneNumberForwardingUpdatedWebhookEventDataWebhookSubscription struct {
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -9468,7 +9468,7 @@ type EnvironmentLineMovedWebhookEventDataWebhookSubscription struct {
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -9964,7 +9964,7 @@ type ContactCardCreatedWebhookEventDataWebhookSubscription struct {
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -10460,7 +10460,7 @@ type ContactCardUpdatedWebhookEventDataWebhookSubscription struct {
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -10956,7 +10956,7 @@ type ContactCardDeletedWebhookEventDataWebhookSubscription struct {
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -11452,7 +11452,7 @@ type APITokenCreatedWebhookEventDataWebhookSubscription struct {
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -11948,7 +11948,7 @@ type APITokenRenamedWebhookEventDataWebhookSubscription struct {
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -12444,7 +12444,7 @@ type APITokenExpiryScheduledWebhookEventDataWebhookSubscription struct {
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -12942,7 +12942,7 @@ type APITokenExpiredWebhookEventDataWebhookSubscription struct {
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -13438,7 +13438,7 @@ type APITokenActivatedWebhookEventDataWebhookSubscription struct {
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -13934,7 +13934,7 @@ type APITokenDeletedWebhookEventDataWebhookSubscription struct {
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -14430,7 +14430,7 @@ type EnvironmentCreatedWebhookEventDataWebhookSubscription struct {
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -14926,7 +14926,7 @@ type EnvironmentRenamedWebhookEventDataWebhookSubscription struct {
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -15422,7 +15422,7 @@ type EnvironmentDeletedWebhookEventDataWebhookSubscription struct {
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -15920,7 +15920,7 @@ type WebhookSubscriptionCreatedWebhookEventDataWebhookSubscription struct {
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -16420,7 +16420,7 @@ type WebhookSubscriptionDeletedWebhookEventDataWebhookSubscription struct {
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -16934,7 +16934,7 @@ type WebhookSubscriptionTargetURLChangedWebhookEventDataWebhookSubscription stru
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -17434,7 +17434,7 @@ type WebhookSubscriptionEnabledWebhookEventDataWebhookSubscription struct {
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -17938,7 +17938,7 @@ type WebhookSubscriptionDisabledWebhookEventDataWebhookSubscription struct {
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -18448,7 +18448,7 @@ type WebhookSubscriptionEventsUpdatedWebhookEventDataWebhookSubscription struct 
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -18964,7 +18964,7 @@ type WebhookSubscriptionPhoneNumbersUpdatedWebhookEventDataWebhookSubscription s
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -19480,7 +19480,7 @@ type WebhookSubscriptionRoutingHeadersSetWebhookEventDataWebhookSubscription str
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -19996,7 +19996,7 @@ type WebhookSubscriptionRoutingHeadersClearedWebhookEventDataWebhookSubscription
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -20494,7 +20494,7 @@ type TeamMemberAddedWebhookEventDataWebhookSubscription struct {
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -20990,7 +20990,7 @@ type TeamMemberSignedInWebhookEventDataWebhookSubscription struct {
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -21486,7 +21486,7 @@ type TeamMemberSignedOutWebhookEventDataWebhookSubscription struct {
 	ID string `json:"id" api:"required"`
 	// Event types it listens for. Only on `webhook_subscription.created`.
 	Events []string `json:"events"`
-	// Sent without credentials, query string or fragment.
+	// Scheme and host only.
 	TargetURL string `json:"target_url"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
